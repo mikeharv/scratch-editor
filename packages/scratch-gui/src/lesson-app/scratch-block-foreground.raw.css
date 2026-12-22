@@ -1,0 +1,15 @@
+/*
+ * Blockly 14 sets --blockly-block-foreground on each block, and plugins such as
+ * lesson-authoring draw icons in it. Scratch's Blockly 13 doesn't, so icons fall back to
+ * white, which vanishes on white number and text inputs. Scratch colours its own text from
+ * its colour-mode variables instead, so give icons the same colour as the text beside them.
+ * This file is global (.raw.css skips CSS modules) because it targets Blockly's classes.
+ */
+.blocklyBlock {
+    --blockly-block-foreground: var(--colour-text);
+}
+
+/* Number and text inputs, which Scratch draws in its textField style. */
+.blocklyBlock.textField {
+    --blockly-block-foreground: var(--colour-textFieldText);
+}

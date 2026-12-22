@@ -192,6 +192,8 @@ const GUIComponent = props => {
         onTelemetryModalOptIn,
         onTelemetryModalOptOut,
         onUpdateProjectThumbnail,
+        onWorkspaceInit,
+        onWorkspaceLoaded,
         showComingSoon,
         showNewFeatureCallouts,
         showSaveToComputer,
@@ -493,6 +495,8 @@ const GUIComponent = props => {
                                             theme={theme}
                                             vm={vm}
                                             colorMode={colorMode}
+                                            onWorkspaceInit={onWorkspaceInit}
+                                            onWorkspaceLoaded={onWorkspaceLoaded}
                                         />
                                     </Box>
                                     <ExtensionsButton
@@ -655,6 +659,8 @@ GUIComponent.propTypes = {
     onTelemetryModalOptOut: PropTypes.func,
     onToggleLoginOpen: PropTypes.func,
     onUpdateProjectThumbnail: PropTypes.func,
+    onWorkspaceInit: PropTypes.func,
+    onWorkspaceLoaded: PropTypes.func,
     platform: PropTypes.oneOf(Object.keys(PLATFORM)),
     renderLogin: PropTypes.func,
     setTheme: PropTypes.func.isRequired,

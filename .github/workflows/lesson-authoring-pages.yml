@@ -1,0 +1,64 @@
+name: Deploy Lesson Authoring Prototype
+
+# Builds the lesson authoring prototype (packages/scratch-gui/src/lesson-app) and publishes it
+# to the gh-pages branch, which GitHub Pages serves.
+
+on:
+  push:
+    branches: [lesson-authoring]
+  workflow_dispatch:
+
+concurrency:
+  group: lesson-authoring-pages
+  cancel-in-progress: true
+
+permissions:
+  contents: write # to push the gh-pages branch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          cache: 'npm'
+          node-version-file: '.nvmrc'
+      - name: Install dependencies
+        run: npm ci
+      - name: Build the packages scratch-gui depends on
+        env:
+          NODE_ENV: production
+        run: |
+          for pkg in scratch-blocks task-herder scratch-storage scratch-svg-renderer scratch-paint scratch-render scratch-vm; do
+            npm run build --workspace "packages/$pkg"
+          done
+      - name: Build the lesson app
+        working-directory: packages/scratch-gui
+        env:
+          # A production build of the playground pages (build/), rather than the dist/ library.
+          NODE_ENV: production
+          BUILD_TYPE: dev
+          CI: 'true'
+        run: npx webpack
+      - name: Keep only the lesson app
+        working-directory: packages/scratch-gui/build
+        run: |
+          # Drop Scratch's own playground pages, so the site serves only the lesson app.
+          for entry in gui guistandalone blocksonly compatibilitytesting sitemaintenance player; do
+            rm -f "$entry".js "$entry".js.map "$entry".js.LICENSE.txt
+          done
+          rm -f index.html standalone.html blocks-only.html compatibility-testing.html site-maintenance.html player.html
+          cp lesson.html index.html
+          # Serve files as they are, rather than through Jekyll.
+          touch .nojekyll
+          ls -la
+      - name: Publish to GitHub Pages
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./packages/scratch-gui/build
+          force_orphan: true
+          full_commit_message: 'Deploy lesson authoring prototype from ${{ github.sha }}'

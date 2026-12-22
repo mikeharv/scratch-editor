@@ -160,6 +160,13 @@ const distStandaloneConfig = baseConfig.clone()
         }
     });
 
+// The lesson authoring prototype uses a built copy of @blockly/plugin-lesson-authoring from
+// RaspberryPiFoundation/blockly, kept in src/lesson-app/vendor. To use a local checkout instead,
+// set LESSON_AUTHORING_PLUGIN_PATH to its packages/plugins/lesson-authoring (after `npm run build`).
+const lessonAuthoringPlugin = process.env.LESSON_AUTHORING_PLUGIN_PATH ?
+    path.join(process.env.LESSON_AUTHORING_PLUGIN_PATH, 'dist/index.js') :
+    path.resolve(__dirname, 'src/lesson-app/vendor/plugin-lesson-authoring/index.js');
+
 // build the examples and debugging tools in `build/`
 const buildConfig = baseConfig.clone()
     .enableDevServer(process.env.PORT || 8601)
@@ -170,7 +177,16 @@ const buildConfig = baseConfig.clone()
             blocksonly: './src/playground/blocks-only.jsx',
             compatibilitytesting: './src/playground/compatibility-testing.jsx',
             sitemaintenance: './src/playground/site-maintenance.jsx',
-            player: './src/playground/player.jsx'
+            player: './src/playground/player.jsx',
+            lesson: './src/lesson-app/index.jsx'
+        },
+        resolve: {
+            alias: {
+                '@blockly/plugin-lesson-authoring$': lessonAuthoringPlugin,
+                // scratch-blocks bundles its own copy of Blockly. Point plugins at that copy so
+                // they share its registries instead of loading a second Blockly.
+                'blockly/core$': path.resolve(__dirname, 'src/lesson-app/blockly-core.js')
+            }
         },
         output: {
             path: path.resolve(__dirname, 'build'),
@@ -222,6 +238,13 @@ const buildConfig = baseConfig.clone()
         filename: 'player.html',
         template: 'src/playground/index.ejs',
         title: 'Scratch 3.0 GUI: Player Example'
+    }))
+    .addPlugin(new HtmlWebpackPlugin({
+        ...commonHtmlWebpackPluginOptions,
+        chunks: ['lesson'],
+        filename: 'lesson.html',
+        template: 'src/playground/index.ejs',
+        title: 'Lesson Authoring'
     }))
     .addPlugin(new CopyWebpackPlugin({
         patterns: [

@@ -32,6 +32,9 @@ const webConfig = baseConfig.clone()
                 type: 'umd2'
             },
             path: path.resolve(__dirname, 'dist', 'web'),
+            // Resolve the fetch worker chunk relative to the page's script rather than the
+            // site root, so the GUI also works when served from a subpath (e.g. GitHub Pages).
+            publicPath: 'auto',
             clean: false
         }
     });

@@ -111,6 +111,8 @@ export default eslintConfigScratch.defineConfig(
     globalIgnores([
         'build/**/*',
         'dist/**/*',
-        'node_modules/**/*'
+        'node_modules/**/*',
+        // A built copy of @blockly/plugin-lesson-authoring; its source is linted where it lives.
+        'src/lesson-app/vendor/**/*'
     ])
 );

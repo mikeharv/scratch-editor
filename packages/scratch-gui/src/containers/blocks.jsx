@@ -183,6 +183,10 @@ class Blocks extends React.Component {
             this.setLocale();
         }
 
+        if (this.props.onWorkspaceInit) {
+            this.props.onWorkspaceInit(this.workspace, this.ScratchBlocks);
+        }
+
         window.addEventListener('load-extension', () => {
             this.props.vm.extensionManager.loadExtensionURL('faceSensing').then(() => {
                 this.handleCategorySelected('faceSensing');
@@ -490,6 +494,12 @@ class Blocks extends React.Component {
         // fresh workspace and we don't want any changes made to another sprites
         // workspace to be 'undone' here.
         this.workspace.clearUndo();
+
+        // The workspace was cleared and reloaded from the VM with events disabled,
+        // so anything not stored in the VM (such as block permissions) is gone.
+        if (this.props.onWorkspaceLoaded) {
+            this.props.onWorkspaceLoaded(this.workspace, this.ScratchBlocks);
+        }
         // Let events get flushed before readding the toolbox-updater listener
         // to avoid unneeded refreshes.
         requestAnimationFrame(() => {
@@ -687,6 +697,8 @@ class Blocks extends React.Component {
             onActivateCustomProcedures,
             onRequestCloseExtensionLibrary,
             onRequestCloseCustomProcedures,
+            onWorkspaceInit,
+            onWorkspaceLoaded,
             toolboxXML,
             updateMetrics: updateMetricsProp,
             useCatBlocks,
@@ -765,6 +777,16 @@ Blocks.propTypes = {
     }),
     stageSize: PropTypes.oneOf(Object.keys(STAGE_DISPLAY_SIZES)).isRequired,
     colorMode: PropTypes.oneOf(Object.keys(colorModeMap)),
+    /**
+     * Called once the workspace is created, with the workspace and the ScratchBlocks namespace.
+     * Called again whenever Blocks remounts (for example when the color mode or theme changes).
+     */
+    onWorkspaceInit: PropTypes.func,
+    /**
+     * Called after the workspace is cleared and reloaded from the VM, for example
+     * when switching sprites or loading a project.
+     */
+    onWorkspaceLoaded: PropTypes.func,
     toolboxXML: PropTypes.string,
     updateMetrics: PropTypes.func,
     updateToolboxState: PropTypes.func,
