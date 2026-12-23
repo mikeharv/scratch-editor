@@ -4,6 +4,8 @@ import bindAll from 'lodash.bindall';
 import GUI from '../containers/gui.jsx';
 import {AppStateProviderHOC} from '../lib/app-state-provider-hoc.jsx';
 import {EditorState} from '../lib/editor-state';
+import {HIGH_CONTRAST_MODE} from '../lib/settings/color-mode';
+import {setColorMode} from '../reducers/settings';
 
 import {loadAutosave, writeAutosave} from './autosave-store';
 import InstructionsEditor from './instructions-editor.jsx';
@@ -86,6 +88,8 @@ class LessonApp extends React.Component {
             'save'
         ]);
         this.editorState = new EditorState({});
+        // Scratch's high-contrast block colours, as used in the Raspberry Pi Foundation's editor.
+        this.editorState.dispatch(setColorMode(HIGH_CONTRAST_MODE));
         this.vm = null;
         this.loading = true;
         this.saveTimer = null;

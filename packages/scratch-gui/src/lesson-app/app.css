@@ -33,7 +33,7 @@ body,
 .app button:focus-visible,
 .app input:focus-visible,
 .app textarea:focus-visible {
-    outline: 2px solid $motion-primary;
+    outline: 2px solid $link;
     outline-offset: 1px;
 }
 
@@ -44,7 +44,7 @@ body,
     gap: 0.75rem;
     height: 3rem;
     padding: 0 0.5rem 0 0.75rem;
-    background-color: $looks-secondary;
+    background-color: $brand;
     color: $ui-white;
     font-weight: bold;
     flex-shrink: 0;
@@ -101,7 +101,7 @@ input.title:focus {
 
 .app .mode[aria-checked="true"] {
     background-color: $ui-white;
-    color: $looks-secondary;
+    color: $brand;
 }
 
 .saveStatusRegion {
@@ -158,8 +158,8 @@ input.title:focus {
     padding: 0.625rem 0;
     border: none;
     border-radius: 0 0.5rem 0.5rem 0;
-    background-color: $looks-transparent;
-    color: $looks-secondary-dark;
+    background-color: $brand-transparent;
+    color: $brand-dark;
     font-weight: bold;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
@@ -167,12 +167,12 @@ input.title:focus {
 
 /* Solid while the panel is open, like Scratch's selected tabs. */
 .app .panelTab[aria-expanded="true"] {
-    background-color: $looks-secondary;
+    background-color: $brand;
     color: $ui-white;
 }
 
 .app .panelTab:hover {
-    background-color: $looks-secondary-dark;
+    background-color: $brand-dark;
     color: $ui-white;
 }
 
@@ -223,7 +223,7 @@ input.title:focus {
 
 .editorTabs button[aria-checked="true"] {
     background-color: $ui-white;
-    color: $looks-secondary;
+    color: $brand;
     box-shadow: 0 1px 2px $ui-black-transparent;
 }
 
@@ -241,8 +241,8 @@ input.title:focus {
 }
 
 .toolbar button:hover {
-    background-color: $looks-transparent;
-    color: $looks-secondary-dark;
+    background-color: $brand-transparent;
+    color: $brand-dark;
 }
 
 .instructionsInput,
@@ -274,7 +274,7 @@ input.title:focus {
 .instructions h3,
 .instructions h4 {
     margin: 1rem 0 0.5rem;
-    color: $looks-secondary-dark;
+    color: $brand-dark;
     line-height: 1.25;
 }
 
@@ -300,7 +300,7 @@ input.title:focus {
 }
 
 .instructions a {
-    color: $motion-primary;
+    color: $link;
 }
 
 .instructions code {
@@ -325,7 +325,7 @@ input.title:focus {
 
 .instructions blockquote {
     padding-left: 0.75rem;
-    border-left: 3px solid $looks-transparent;
+    border-left: 3px solid $brand-transparent;
     color: $text-primary-transparent;
 }
 
